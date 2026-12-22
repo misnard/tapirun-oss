@@ -159,6 +159,8 @@ fn android_build_hint(log: &Path) -> &'static str {
     } else if text.contains("build-tools;35.0.0") && text.contains("SDK directory is not writable")
     {
         "Install Android SDK Build Tools 35.0.0 before building Sentiers with a read-only SDK. "
+    } else if text.contains("/.android: Read-only file system") {
+        "Set ANDROID_USER_HOME to a private writable directory and retry the Sentiers build. "
     } else {
         ""
     }
@@ -303,6 +305,11 @@ fn sentiers_build_hints_do_not_echo_gradle_output() {
             "build-tools;35.0.0\nThe SDK directory is not writable",
             "Build Tools 35.0.0",
         ),
+        (
+            "/home/example/.android: Read-only file system",
+            "ANDROID_USER_HOME",
+        ),
+        ("/somewhere/else: Read-only file system", ""),
         ("build-tools;35.0.0", ""),
         ("Unrelated failure", ""),
     ] {

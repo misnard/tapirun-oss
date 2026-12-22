@@ -32,6 +32,16 @@ fn version(tag: &str) -> Result<&str> {
         .filter(|v| safe(v) && !v.contains('/') && v.starts_with(|c: char| c.is_ascii_digit()))
         .context("Use a tag like v1.0.0")
 }
+fn checked_version<'a>(tree: &Path, tag: &'a str) -> Result<&'a str> {
+    let version = version(tag)?;
+    let manifest: toml::Value =
+        toml::from_str(&fs::read_to_string(tree.join("native/cli/Cargo.toml"))?)?;
+    ensure!(
+        manifest["package"]["version"].as_str() == Some(version),
+        "The tag does not match native/cli/Cargo.toml"
+    );
+    Ok(version)
+}
 fn archives(version: &str) -> Vec<String> {
     TARGETS
         .iter()
@@ -47,14 +57,7 @@ fn sums(dir: &Path, version: &str) -> Result<String> {
 impl Options {
     pub fn run(&self) -> Result<Value> {
         let audit = source::audit(&self.tree)?;
-        let version = version(&self.tag)?;
-        let manifest: toml::Value = toml::from_str(&fs::read_to_string(
-            self.tree.join("native/cli/Cargo.toml"),
-        )?)?;
-        ensure!(
-            manifest["package"]["version"].as_str() == Some(version),
-            "The tag does not match native/cli/Cargo.toml"
-        );
+        let version = checked_version(&self.tree, &self.tag)?;
         create(&self.out)?;
         for (target, triple) in TARGETS {
             let bin = self.target_dir.join(triple).join("release/tapirun");
@@ -120,7 +123,8 @@ fn attestation(file: &Path, tag: &str, revision: &str) -> Command {
 }
 
 pub(super) fn verify_release(dir: &Path, tag: &str, revision: &str, github: bool) -> Result<Value> {
-    let version = version(tag)?;
+    let root = workspace()?;
+    let version = checked_version(&root, tag)?;
     let dir = dir.canonicalize()?;
     check(&dir, version)?;
     ensure!(
@@ -133,7 +137,6 @@ pub(super) fn verify_release(dir: &Path, tag: &str, revision: &str, github: bool
                 .with_context(|| format!("No verified GitHub provenance for {file}"))?;
         }
     }
-    let root = workspace()?;
     let mut expected = BTreeMap::new();
     for (name, original) in source::list(&root)? {
         if kits::DOCS.contains(&name.as_str()) || name.starts_with("docs/") && name.ends_with(".md")
@@ -180,7 +183,7 @@ pub(super) fn verify_release(dir: &Path, tag: &str, revision: &str, github: bool
 }
 
 pub(super) fn draft(dir: &Path, tag: &str) -> Result<Value> {
-    let version = version(tag)?;
+    let version = checked_version(&workspace()?, tag)?;
     check(dir, version)?;
     // Start the archive that matches this runner before anyone can download it.
     let host = format!("{}-unknown-linux-gnu", std::env::consts::ARCH);
@@ -264,6 +267,18 @@ mod tests {
                 "--deny-self-hosted-runners"
             ]
         );
+    }
+
+    #[test]
+    fn a_renamed_release_must_match_the_cli_manifest() -> Result<()> {
+        let root = tempfile::tempdir()?;
+        write(
+            &root.path().join("native/cli/Cargo.toml"),
+            "[package]\nversion = \"1.0.0-rc.17\"\n",
+        )?;
+        assert_eq!(checked_version(root.path(), "v1.0.0-rc.17")?, "1.0.0-rc.17");
+        assert!(checked_version(root.path(), "v1.0.0").is_err());
+        Ok(())
     }
 
     #[test]

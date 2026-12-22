@@ -15,6 +15,9 @@ pub use four::Four;
 pub struct FirstVisit {
     #[arg(long)]
     dir: PathBuf,
+    /// Use a locally signed release archive without prebuilt demo apps.
+    #[arg(long)]
+    release: bool,
     /// Pin obtained separately from the directory under test.
     #[arg(long)]
     fingerprint: String,
@@ -252,7 +255,7 @@ fn proof(data: &Value) -> Result<()> {
     Ok(())
 }
 
-const VERSION: &str = "tapirun-1.0.0-rc.17-local.1";
+const VERSION: &str = "tapirun-1.0.0-rc.17";
 impl FirstVisit {
     fn fetch(&self) -> Result<(PathBuf, Value)> {
         let platform = match (std::env::consts::OS, std::env::consts::ARCH) {
@@ -261,7 +264,8 @@ impl FirstVisit {
             ("linux", "x86_64") => "linux-x86_64",
             _ => anyhow::bail!("no kit for this host"),
         };
-        let folder = format!("{VERSION}-{platform}");
+        let suffix = if self.release { "" } else { "-local.1" };
+        let folder = format!("{VERSION}{suffix}-{platform}");
         let file = format!("{folder}.tar.gz");
         let download = Instant::now();
         let key = fetch(&self.dir.join("candidate.pub"))?;
@@ -302,6 +306,7 @@ impl FirstVisit {
         let mut c = Command::new(binary);
         c.env_clear()
             .env("HOME", self.out.join("home"))
+            .env("ANDROID_USER_HOME", self.out.join("home/.android"))
             .current_dir(&self.out)
             .arg("--json");
         for key in [
@@ -312,6 +317,7 @@ impl FirstVisit {
             "JAVA_HOME",
             "ANDROID_HOME",
             "ANDROID_SDK_ROOT",
+            "GRADLE_USER_HOME",
             "TMPDIR",
             "DEVELOPER_DIR",
         ] {
@@ -374,6 +380,13 @@ impl FirstVisit {
         log["agent"] = json!(self.agent);
         log["checks"] = config["checks"].clone();
         log["setup_ms"] = json!(start.elapsed().as_millis());
+        if self.release && self.provider == "android" {
+            // The public archive includes source only. Use the same offline
+            // build a developer with a populated Gradle cache would run.
+            let demo = cli(&["local", "build-demo", "--provider", "android"])?;
+            log["demo_sha256"] = demo["sha256"].clone();
+            log["demo_ready_ms"] = json!(start.elapsed().as_millis());
+        }
         let mut command = self.cmd(binary);
         command
             .arg("--local-profile")

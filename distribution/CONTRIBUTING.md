@@ -167,6 +167,16 @@ separate profile and fictional data. Run
 `cargo run --locked --manifest-path native/lab/Cargo.toml -- --help` for the list
 of tests.
 
+For an offline rehearsal, `first-visit --release` accepts the release archive
+for this host, its detached OpenSSL SHA-256 signature with a `.sig` suffix and
+the corresponding public key in `candidate.pub`. Supply the SHA-256 digest of
+that public key through `--fingerprint` from a separate trusted source. Use an
+absolute path to a new directory for `--out`. The command times a loopback
+download, checks the signature, configures a temporary agent and verifies the
+report and offline replay. Android builds Sentiers from the archive and needs
+a populated `GRADLE_USER_HOME`. This local signing key is disposable. Always
+verify the GitHub attestations separately before publication.
+
 ## License of your contributions
 
 Unless you say otherwise, your contributions are under the

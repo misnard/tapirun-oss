@@ -250,6 +250,10 @@ Without that build, the Android demo stops at once with `demo_missing`.
 If Gradle reports different JVM targets for Java and Kotlin, check
 `"$JAVA_HOME/bin/java" -version`. We reproduced the mismatch with JDK 23.
 Select JDK 17 in this terminal and repeat the build command.
+In a container with a read-only home directory, set `ANDROID_USER_HOME` to a
+private writable directory for the Android tools and debug keystore. Set
+`GRADLE_USER_HOME` to a writable cache. You can omit `--allow-downloads` once
+the required Gradle dependencies are cached.
 
 To run both platforms side by side, stop the service and start it again with
 `tapirun setup --provider both --slots 2`.

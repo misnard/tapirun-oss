@@ -10,6 +10,49 @@ use std::net::{TcpListener, TcpStream, UdpSocket};
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::thread::sleep;
 
+// On ext4, a normal file copy can turn a 500 MiB template into 6 GiB of writes.
+// Prefer a private copy-on-write clone. Where cloning is unavailable, preserve
+// empty regions without sharing a writable inode with the original AVD.
+#[cfg(target_os = "linux")]
+fn copy_partition(source: &Path, destination: &Path) -> std::io::Result<()> {
+    use std::os::unix::fs::OpenOptionsExt;
+    let input = tapirun_artifact::read_file(source)?;
+    let output = fs::OpenOptions::new()
+        .write(true)
+        .create_new(true)
+        .mode(0o600)
+        .open(destination)?;
+    if rustix::fs::ioctl_ficlone(&output, &input).is_ok() {
+        return Ok(());
+    }
+    write_sparse(&input, &output)
+}
+
+#[cfg(not(target_os = "linux"))]
+fn copy_partition(source: &Path, destination: &Path) -> std::io::Result<()> {
+    // Keep the native APFS clone on macOS.
+    fs::copy(source, destination).map(|_| ())
+}
+
+#[cfg(any(target_os = "linux", test))]
+fn write_sparse(input: &fs::File, output: &fs::File) -> std::io::Result<()> {
+    use std::os::unix::fs::FileExt;
+    let size = input.metadata()?.len();
+    let mut offset = 0;
+    let mut block = vec![0u8; 64 * 1024];
+    let zero = vec![0u8; block.len()];
+    output.set_len(0)?;
+    while offset < size {
+        let len = (size - offset).min(block.len() as u64) as usize;
+        input.read_exact_at(&mut block[..len], offset)?;
+        if block[..len] != zero[..len] {
+            output.write_all_at(&block[..len], offset)?;
+        }
+        offset += len as u64;
+    }
+    output.set_len(size)
+}
+
 fn allocate() -> Result<(UdpSocket, u16, u16)> {
     for p in (5554..5586).step_by(2).rev() {
         if let (Ok(lock), Ok(_console), Ok(_data)) = (
@@ -252,7 +295,7 @@ impl Android {
                 {
                     return Err(stale());
                 }
-                fs::copy(&src, avd.join(partition))?;
+                copy_partition(&src, &avd.join(partition))?;
             }
         }
         let apk = sdk.driver(&root.join("cache"))?;
@@ -921,7 +964,7 @@ impl Driver for Android {
                     150,
                 )?;
             } else {
-                fs::copy(img, &dest)?;
+                copy_partition(&img, &dest)?;
             }
             partitions[partition] = json!(tapirun_artifact::checksum(
                 &mut tapirun_artifact::read_file(&dest)?
@@ -936,6 +979,43 @@ impl Driver for Android {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn sparse_partition_preserves_holes_and_the_last_partial_block() {
+        use std::os::unix::fs::{FileExt, MetadataExt};
+        for size in [0, 7, 4 * 1024 * 1024 + 19] {
+            let mut input = tempfile::tempfile().unwrap();
+            input.set_len(size).unwrap();
+            let mut output = tempfile::tempfile().unwrap();
+            output.write_all_at(b"old", 0).unwrap();
+            if size > 7 {
+                input.write_all_at(b"boundary", 512 * 1024 - 4).unwrap();
+            }
+            write_sparse(&input, &output).unwrap();
+            assert_eq!(output.metadata().unwrap().len(), size);
+            assert_eq!(
+                tapirun_artifact::checksum(&mut input).unwrap(),
+                tapirun_artifact::checksum(&mut output).unwrap()
+            );
+            if size > 7 && input.metadata().unwrap().blocks() * 512 < size / 2 {
+                assert!(output.metadata().unwrap().blocks() * 512 < size / 2);
+            }
+        }
+    }
+
+    #[test]
+    fn partition_copy_is_private_and_exact() {
+        use std::os::unix::fs::FileExt;
+        let dir = tempfile::tempdir().unwrap();
+        let from = dir.path().join("seed.img");
+        let to = dir.path().join("work.img");
+        let original = fs::File::create(&from).unwrap();
+        original.write_all_at(b"tail", 1024 * 1024).unwrap();
+        copy_partition(&from, &to).unwrap();
+        assert_eq!(fs::read(&to).unwrap(), fs::read(&from).unwrap());
+        fs::write(&to, b"changed").unwrap();
+        assert_eq!(original.metadata().unwrap().len(), 1024 * 1024 + 4);
+    }
+
     #[test]
     fn launcher_waits_for_visibility_before_the_single_start() {
         let mut probes = vec![];
