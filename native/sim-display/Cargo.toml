@@ -1,0 +1,16 @@
+[package]
+name = "tapirun-sim-display"
+version = "0.1.0"
+license = "Apache-2.0"
+edition = "2024"
+rust-version = "1.91"
+publish = false
+
+[workspace]
+
+[target.'cfg(target_os = "macos")'.dependencies]
+# CoreSimulator's XPC proxies resolve their selectors at runtime.
+objc2 = { version = "0.6", features = ["disable-encoding-assertions"] }
+objc2-foundation = { version = "0.3", default-features = false, features = ["NSString","NSArray","NSUUID","NSError","NSObject"] }
+objc2-io-surface = "0.3"
+libc = "0.2"

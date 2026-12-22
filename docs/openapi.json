@@ -1,0 +1,4837 @@
+{
+  "components": {
+    "schemas": {
+      "ActionResult": {
+        "additionalProperties": false,
+        "properties": {
+          "artifact": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/File"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "duration_ms": {
+            "title": "Duration Ms",
+            "type": "integer"
+          },
+          "height": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Height"
+          },
+          "match": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Element"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "op": {
+            "enum": [
+              "tap",
+              "long_press",
+              "swipe",
+              "scroll",
+              "type",
+              "key",
+              "wait",
+              "screenshot",
+              "appearance",
+              "rotate",
+              "location",
+              "permission"
+            ],
+            "title": "Op",
+            "type": "string"
+          },
+          "touch": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/TouchTrace"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "width": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Width"
+          }
+        },
+        "required": [
+          "op",
+          "duration_ms"
+        ],
+        "title": "ActionResult",
+        "type": "object"
+      },
+      "Appearance": {
+        "additionalProperties": false,
+        "properties": {
+          "mode": {
+            "enum": [
+              "dark",
+              "light"
+            ],
+            "title": "Mode",
+            "type": "string"
+          },
+          "op": {
+            "const": "appearance",
+            "title": "Op",
+            "type": "string"
+          },
+          "pause_ms": {
+            "default": 0,
+            "description": "Delay before this step, capped during replay.",
+            "maximum": 3600000.0,
+            "minimum": 0.0,
+            "title": "Pause Ms",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "op",
+          "mode"
+        ],
+        "title": "Appearance",
+        "type": "object"
+      },
+      "Application": {
+        "additionalProperties": false,
+        "properties": {
+          "bundle": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,254}$",
+            "title": "Bundle",
+            "type": "string"
+          }
+        },
+        "required": [
+          "bundle"
+        ],
+        "title": "Application",
+        "type": "object"
+      },
+      "Artifacts": {
+        "additionalProperties": false,
+        "properties": {
+          "artifacts": {
+            "items": {
+              "$ref": "#/components/schemas/File"
+            },
+            "title": "Artifacts",
+            "type": "array"
+          }
+        },
+        "required": [
+          "artifacts"
+        ],
+        "title": "Artifacts",
+        "type": "object"
+      },
+      "Build": {
+        "additionalProperties": false,
+        "properties": {
+          "bundle": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,254}$",
+            "title": "Bundle",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "bundle",
+          "name"
+        ],
+        "title": "Build",
+        "type": "object"
+      },
+      "Capture": {
+        "additionalProperties": false,
+        "properties": {
+          "format": {
+            "default": "png",
+            "enum": [
+              "png",
+              "jpeg"
+            ],
+            "title": "Format",
+            "type": "string"
+          },
+          "op": {
+            "const": "screenshot",
+            "title": "Op",
+            "type": "string"
+          },
+          "pause_ms": {
+            "default": 0,
+            "description": "Delay before this step, capped during replay.",
+            "maximum": 3600000.0,
+            "minimum": 0.0,
+            "title": "Pause Ms",
+            "type": "integer"
+          },
+          "width": {
+            "anyOf": [
+              {
+                "maximum": 4096.0,
+                "minimum": 128.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Width"
+          }
+        },
+        "required": [
+          "op"
+        ],
+        "title": "Capture",
+        "type": "object"
+      },
+      "CompactNode": {
+        "additionalProperties": false,
+        "properties": {
+          "at": {
+            "description": "Center in iOS points or Android pixels, origin at top left",
+            "maxItems": 2,
+            "minItems": 2,
+            "prefixItems": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "title": "At",
+            "type": "array"
+          },
+          "enabled": {
+            "default": true,
+            "title": "Enabled",
+            "type": "boolean"
+          },
+          "focused": {
+            "default": false,
+            "title": "Focused",
+            "type": "boolean"
+          },
+          "id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Id"
+          },
+          "label": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Label"
+          },
+          "placeholder": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Placeholder"
+          },
+          "role": {
+            "title": "Role",
+            "type": "string"
+          },
+          "selected": {
+            "default": false,
+            "title": "Selected",
+            "type": "boolean"
+          },
+          "title": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Title"
+          },
+          "value": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Value"
+          }
+        },
+        "required": [
+          "role",
+          "at"
+        ],
+        "title": "CompactNode",
+        "type": "object"
+      },
+      "CompactTree": {
+        "additionalProperties": false,
+        "properties": {
+          "nodes": {
+            "items": {
+              "$ref": "#/components/schemas/CompactNode"
+            },
+            "title": "Nodes",
+            "type": "array"
+          },
+          "size": {
+            "maxItems": 2,
+            "minItems": 2,
+            "prefixItems": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "title": "Size",
+            "type": "array"
+          },
+          "truncated": {
+            "title": "Truncated",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "size",
+          "nodes",
+          "truncated"
+        ],
+        "title": "CompactTree",
+        "type": "object"
+      },
+      "Create": {
+        "additionalProperties": false,
+        "properties": {
+          "android": {
+            "anyOf": [
+              {
+                "maxLength": 160,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Android release, API level or installed SDK image ID.",
+            "title": "Android"
+          },
+          "ios": {
+            "anyOf": [
+              {
+                "maxLength": 100,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ios"
+          },
+          "model": {
+            "anyOf": [
+              {
+                "maxLength": 140,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model"
+          },
+          "provider": {
+            "anyOf": [
+              {
+                "enum": [
+                  "ios",
+                  "android",
+                  "vm"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Defaults to ios for legacy clients. Discover enabled providers via GET /v1/providers.",
+            "title": "Provider"
+          },
+          "snapshot": {
+            "default": false,
+            "description": "Use private Android Quick Boot snapshots on shutdown and reboot.",
+            "title": "Snapshot",
+            "type": "boolean"
+          },
+          "wait_seconds": {
+            "default": 0,
+            "maximum": 300.0,
+            "minimum": 0.0,
+            "title": "Wait Seconds",
+            "type": "number"
+          }
+        },
+        "title": "Create",
+        "type": "object"
+      },
+      "Created": {
+        "additionalProperties": false,
+        "properties": {
+          "android": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Android"
+          },
+          "boot_ms": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Boot Ms"
+          },
+          "bundle": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Bundle"
+          },
+          "created": {
+            "description": "Unix seconds",
+            "title": "Created",
+            "type": "number"
+          },
+          "id": {
+            "pattern": "^[a-f0-9]{32}$",
+            "title": "Id",
+            "type": "string"
+          },
+          "image": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Image"
+          },
+          "ios": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ios"
+          },
+          "model": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model"
+          },
+          "name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name"
+          },
+          "prewarmed": {
+            "default": false,
+            "title": "Prewarmed",
+            "type": "boolean"
+          },
+          "provider": {
+            "default": "ios",
+            "enum": [
+              "ios",
+              "android",
+              "vm"
+            ],
+            "title": "Provider",
+            "type": "string"
+          },
+          "queue_ms": {
+            "title": "Queue Ms",
+            "type": "integer"
+          },
+          "ready_ms": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ready Ms"
+          },
+          "recording": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Recording"
+          },
+          "runner_ms": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Runner Ms"
+          },
+          "snapshot": {
+            "default": false,
+            "title": "Snapshot",
+            "type": "boolean"
+          },
+          "state": {
+            "enum": [
+              "creating",
+              "ready",
+              "busy",
+              "shutdown",
+              "closing",
+              "destroyed"
+            ],
+            "title": "State",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "state",
+          "created",
+          "recording",
+          "bundle",
+          "queue_ms"
+        ],
+        "title": "Created",
+        "type": "object"
+      },
+      "Descriptor": {
+        "additionalProperties": false,
+        "properties": {
+          "capabilities": {
+            "default": [],
+            "items": {
+              "type": "string"
+            },
+            "title": "Capabilities",
+            "type": "array"
+          },
+          "id": {
+            "enum": [
+              "ios",
+              "android",
+              "vm"
+            ],
+            "title": "Id",
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "simulator",
+              "emulator",
+              "vm"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "enabled",
+              "unavailable",
+              "planned"
+            ],
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "status"
+        ],
+        "title": "Descriptor",
+        "type": "object"
+      },
+      "Detail": {
+        "additionalProperties": false,
+        "properties": {
+          "code": {
+            "title": "Code",
+            "type": "string"
+          },
+          "message": {
+            "title": "Message",
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "message"
+        ],
+        "title": "Detail",
+        "type": "object"
+      },
+      "DeviceType": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "id"
+        ],
+        "title": "DeviceType",
+        "type": "object"
+      },
+      "Diagnosis": {
+        "additionalProperties": false,
+        "properties": {
+          "android": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Android"
+          },
+          "arch": {
+            "title": "Arch",
+            "type": "string"
+          },
+          "ffmpeg": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ffmpeg"
+          },
+          "macOS": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Macos"
+          },
+          "ok": {
+            "title": "Ok",
+            "type": "boolean"
+          },
+          "runtimes": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Runtimes",
+            "type": "array"
+          },
+          "simctl": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Simctl"
+          },
+          "xcode": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Xcode"
+          }
+        },
+        "required": [
+          "arch",
+          "ok"
+        ],
+        "title": "Diagnosis",
+        "type": "object"
+      },
+      "Element": {
+        "additionalProperties": false,
+        "properties": {
+          "children": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/Element"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Children"
+          },
+          "enabled": {
+            "default": true,
+            "title": "Enabled",
+            "type": "boolean"
+          },
+          "focused": {
+            "default": false,
+            "title": "Focused",
+            "type": "boolean"
+          },
+          "frame": {
+            "description": "x, y, width, height in iOS points or Android pixels",
+            "maxItems": 4,
+            "minItems": 4,
+            "prefixItems": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "title": "Frame",
+            "type": "array"
+          },
+          "id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Id"
+          },
+          "label": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Label"
+          },
+          "placeholder": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Placeholder"
+          },
+          "role": {
+            "title": "Role",
+            "type": "string"
+          },
+          "selected": {
+            "default": false,
+            "title": "Selected",
+            "type": "boolean"
+          },
+          "title": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Title"
+          },
+          "value": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Value"
+          }
+        },
+        "required": [
+          "role",
+          "frame"
+        ],
+        "title": "Element",
+        "type": "object"
+      },
+      "Failure": {
+        "additionalProperties": false,
+        "properties": {
+          "error": {
+            "$ref": "#/components/schemas/Detail"
+          }
+        },
+        "required": [
+          "error"
+        ],
+        "title": "Failure",
+        "type": "object"
+      },
+      "File": {
+        "additionalProperties": false,
+        "properties": {
+          "bytes": {
+            "title": "Bytes",
+            "type": "integer"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "type": {
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "bytes",
+          "type"
+        ],
+        "title": "File",
+        "type": "object"
+      },
+      "Key": {
+        "additionalProperties": false,
+        "properties": {
+          "key": {
+            "enum": [
+              "return",
+              "delete",
+              "space",
+              "back",
+              "home",
+              "recents"
+            ],
+            "title": "Key",
+            "type": "string"
+          },
+          "op": {
+            "const": "key",
+            "title": "Op",
+            "type": "string"
+          },
+          "pause_ms": {
+            "default": 0,
+            "description": "Delay before this step, capped during replay.",
+            "maximum": 3600000.0,
+            "minimum": 0.0,
+            "title": "Pause Ms",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "op",
+          "key"
+        ],
+        "title": "Key",
+        "type": "object"
+      },
+      "Launched": {
+        "additionalProperties": false,
+        "properties": {
+          "bundle": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,254}$",
+            "title": "Bundle",
+            "type": "string"
+          },
+          "pid": {
+            "title": "Pid",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "bundle",
+          "pid"
+        ],
+        "title": "Launched",
+        "type": "object"
+      },
+      "Lease": {
+        "additionalProperties": false,
+        "properties": {
+          "android": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Android"
+          },
+          "boot_ms": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Boot Ms"
+          },
+          "bundle": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Bundle"
+          },
+          "created": {
+            "description": "Unix seconds",
+            "title": "Created",
+            "type": "number"
+          },
+          "id": {
+            "pattern": "^[a-f0-9]{32}$",
+            "title": "Id",
+            "type": "string"
+          },
+          "image": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Image"
+          },
+          "ios": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ios"
+          },
+          "model": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model"
+          },
+          "name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name"
+          },
+          "provider": {
+            "default": "ios",
+            "enum": [
+              "ios",
+              "android",
+              "vm"
+            ],
+            "title": "Provider",
+            "type": "string"
+          },
+          "ready_ms": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ready Ms"
+          },
+          "recording": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Recording"
+          },
+          "runner_ms": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Runner Ms"
+          },
+          "snapshot": {
+            "default": false,
+            "title": "Snapshot",
+            "type": "boolean"
+          },
+          "state": {
+            "enum": [
+              "creating",
+              "ready",
+              "busy",
+              "shutdown",
+              "closing",
+              "destroyed"
+            ],
+            "title": "State",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "state",
+          "created",
+          "recording",
+          "bundle"
+        ],
+        "title": "Lease",
+        "type": "object"
+      },
+      "Leases": {
+        "additionalProperties": false,
+        "properties": {
+          "capacity": {
+            "title": "Capacity",
+            "type": "integer"
+          },
+          "queued": {
+            "title": "Queued",
+            "type": "integer"
+          },
+          "reserved": {
+            "default": 0,
+            "title": "Reserved",
+            "type": "integer"
+          },
+          "sessions": {
+            "items": {
+              "$ref": "#/components/schemas/Lease"
+            },
+            "title": "Sessions",
+            "type": "array"
+          },
+          "warm_profiles": {
+            "items": {
+              "$ref": "#/components/schemas/WarmProfile"
+            },
+            "title": "Warm Profiles",
+            "type": "array"
+          }
+        },
+        "required": [
+          "sessions",
+          "capacity",
+          "queued"
+        ],
+        "title": "Leases",
+        "type": "object"
+      },
+      "Link": {
+        "additionalProperties": false,
+        "properties": {
+          "expires_at": {
+            "description": "Unix seconds",
+            "title": "Expires At",
+            "type": "integer"
+          },
+          "target": {
+            "enum": [
+              "local",
+              "s3",
+              "r2"
+            ],
+            "title": "Target",
+            "type": "string"
+          },
+          "url": {
+            "description": "Relative to the client origin for local URLs, absolute for S3 and R2",
+            "title": "Url",
+            "type": "string"
+          }
+        },
+        "required": [
+          "target",
+          "url",
+          "expires_at"
+        ],
+        "title": "Link",
+        "type": "object"
+      },
+      "Location": {
+        "additionalProperties": false,
+        "properties": {
+          "latitude": {
+            "anyOf": [
+              {
+                "maximum": 90.0,
+                "minimum": -90.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Latitude"
+          },
+          "longitude": {
+            "anyOf": [
+              {
+                "maximum": 180.0,
+                "minimum": -180.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Longitude"
+          },
+          "op": {
+            "const": "location",
+            "title": "Op",
+            "type": "string"
+          },
+          "pause_ms": {
+            "default": 0,
+            "description": "Delay before this step, capped during replay.",
+            "maximum": 3600000.0,
+            "minimum": 0.0,
+            "title": "Pause Ms",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "op"
+        ],
+        "title": "Location",
+        "type": "object"
+      },
+      "Logs": {
+        "additionalProperties": false,
+        "properties": {
+          "bundle": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,254}$",
+            "title": "Bundle",
+            "type": "string"
+          },
+          "crash": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Crash"
+          },
+          "lines": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Lines",
+            "type": "array"
+          },
+          "pid": {
+            "title": "Pid",
+            "type": "integer"
+          },
+          "state": {
+            "enum": [
+              "running",
+              "stopped",
+              "unexpected_exit",
+              "crashed",
+              "anr"
+            ],
+            "title": "State",
+            "type": "string"
+          },
+          "stop_reason": {
+            "anyOf": [
+              {
+                "const": "permission_revoked",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Stop Reason"
+          },
+          "warning": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Warning"
+          }
+        },
+        "required": [
+          "bundle",
+          "pid",
+          "state",
+          "lines",
+          "crash"
+        ],
+        "title": "Logs",
+        "type": "object"
+      },
+      "Motion": {
+        "additionalProperties": false,
+        "properties": {
+          "direction": {
+            "anyOf": [
+              {
+                "enum": [
+                  "up",
+                  "down",
+                  "left",
+                  "right"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Direction"
+          },
+          "end": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Point"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "op": {
+            "enum": [
+              "swipe",
+              "scroll"
+            ],
+            "title": "Op",
+            "type": "string"
+          },
+          "pause_ms": {
+            "default": 0,
+            "description": "Delay before this step, capped during replay.",
+            "maximum": 3600000.0,
+            "minimum": 0.0,
+            "title": "Pause Ms",
+            "type": "integer"
+          },
+          "start": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Point"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "velocity": {
+            "anyOf": [
+              {
+                "maximum": 5000.0,
+                "minimum": 200.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Velocity"
+          }
+        },
+        "required": [
+          "op"
+        ],
+        "title": "Motion",
+        "type": "object"
+      },
+      "Movie": {
+        "additionalProperties": false,
+        "properties": {
+          "actions": {
+            "$ref": "#/components/schemas/File"
+          },
+          "canvas": {
+            "default": "native",
+            "enum": [
+              "native",
+              "story",
+              "square",
+              "wide"
+            ],
+            "title": "Canvas",
+            "type": "string"
+          },
+          "codec": {
+            "const": "h264",
+            "title": "Codec",
+            "type": "string"
+          },
+          "duration": {
+            "title": "Duration",
+            "type": "number"
+          },
+          "fps": {
+            "title": "Fps",
+            "type": "number"
+          },
+          "frames": {
+            "title": "Frames",
+            "type": "integer"
+          },
+          "height": {
+            "title": "Height",
+            "type": "integer"
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/File"
+          },
+          "pixel_format": {
+            "const": "yuv420p",
+            "title": "Pixel Format",
+            "type": "string"
+          },
+          "recording": {
+            "title": "Recording",
+            "type": "string"
+          },
+          "replayable": {
+            "title": "Replayable",
+            "type": "boolean"
+          },
+          "sha256": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Sha256",
+            "type": "string"
+          },
+          "source_seconds": {
+            "title": "Source Seconds",
+            "type": "number"
+          },
+          "steps": {
+            "title": "Steps",
+            "type": "integer"
+          },
+          "thumbnail": {
+            "$ref": "#/components/schemas/File"
+          },
+          "touches": {
+            "title": "Touches",
+            "type": "boolean"
+          },
+          "trimmed_seconds": {
+            "title": "Trimmed Seconds",
+            "type": "number"
+          },
+          "video": {
+            "$ref": "#/components/schemas/File"
+          },
+          "width": {
+            "title": "Width",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "recording",
+          "codec",
+          "pixel_format",
+          "width",
+          "height",
+          "duration",
+          "fps",
+          "frames",
+          "source_seconds",
+          "trimmed_seconds",
+          "sha256",
+          "touches",
+          "steps",
+          "replayable",
+          "video",
+          "thumbnail",
+          "actions",
+          "metadata"
+        ],
+        "title": "Movie",
+        "type": "object"
+      },
+      "Permission": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "enum": [
+              "grant",
+              "revoke",
+              "reset"
+            ],
+            "title": "Action",
+            "type": "string"
+          },
+          "bundle": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,254}$",
+            "title": "Bundle",
+            "type": "string"
+          },
+          "op": {
+            "const": "permission",
+            "title": "Op",
+            "type": "string"
+          },
+          "pause_ms": {
+            "default": 0,
+            "description": "Delay before this step, capped during replay.",
+            "maximum": 3600000.0,
+            "minimum": 0.0,
+            "title": "Pause Ms",
+            "type": "integer"
+          },
+          "service": {
+            "enum": [
+              "camera",
+              "notifications",
+              "calendar",
+              "contacts",
+              "location",
+              "location-always",
+              "photos",
+              "photos-add",
+              "microphone",
+              "motion",
+              "reminders"
+            ],
+            "title": "Service",
+            "type": "string"
+          }
+        },
+        "required": [
+          "op",
+          "action",
+          "service",
+          "bundle"
+        ],
+        "title": "Permission",
+        "type": "object"
+      },
+      "Point": {
+        "additionalProperties": false,
+        "properties": {
+          "x": {
+            "maximum": 10000.0,
+            "minimum": 0.0,
+            "title": "X",
+            "type": "number"
+          },
+          "y": {
+            "maximum": 10000.0,
+            "minimum": 0.0,
+            "title": "Y",
+            "type": "number"
+          }
+        },
+        "required": [
+          "x",
+          "y"
+        ],
+        "title": "Point",
+        "type": "object"
+      },
+      "Product": {
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "description": "Exact .app name in the Mac catalog",
+            "maxLength": 255,
+            "minLength": 5,
+            "title": "Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "title": "Product",
+        "type": "object"
+      },
+      "Products": {
+        "additionalProperties": false,
+        "properties": {
+          "products": {
+            "items": {
+              "$ref": "#/components/schemas/Build"
+            },
+            "title": "Products",
+            "type": "array"
+          }
+        },
+        "required": [
+          "products"
+        ],
+        "title": "Products",
+        "type": "object"
+      },
+      "Recording": {
+        "additionalProperties": false,
+        "properties": {
+          "canvas": {
+            "default": "native",
+            "enum": [
+              "native",
+              "story",
+              "square",
+              "wide"
+            ],
+            "title": "Canvas",
+            "type": "string"
+          },
+          "touches": {
+            "default": false,
+            "title": "Touches",
+            "type": "boolean"
+          },
+          "trim_idle": {
+            "default": false,
+            "title": "Trim Idle",
+            "type": "boolean"
+          }
+        },
+        "title": "Recording",
+        "type": "object"
+      },
+      "Released": {
+        "additionalProperties": false,
+        "properties": {
+          "released": {
+            "title": "Released",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "released"
+        ],
+        "title": "Released",
+        "type": "object"
+      },
+      "Replay": {
+        "additionalProperties": false,
+        "properties": {
+          "canvas": {
+            "default": "native",
+            "enum": [
+              "native",
+              "story",
+              "square",
+              "wide"
+            ],
+            "title": "Canvas",
+            "type": "string"
+          },
+          "pace_ms": {
+            "default": 450,
+            "maximum": 5000.0,
+            "minimum": 0.0,
+            "title": "Pace Ms",
+            "type": "integer"
+          },
+          "preserve_delays": {
+            "default": false,
+            "title": "Preserve Delays",
+            "type": "boolean"
+          },
+          "scenario": {
+            "$ref": "#/components/schemas/Scenario"
+          },
+          "touches": {
+            "default": false,
+            "title": "Touches",
+            "type": "boolean"
+          },
+          "trim_idle": {
+            "default": false,
+            "title": "Trim Idle",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "scenario"
+        ],
+        "title": "Replay",
+        "type": "object"
+      },
+      "Report": {
+        "additionalProperties": false,
+        "properties": {
+          "artifact": {
+            "$ref": "#/components/schemas/File"
+          },
+          "errors": {
+            "title": "Errors",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "artifact",
+          "errors"
+        ],
+        "title": "Report",
+        "type": "object"
+      },
+      "Resources": {
+        "additionalProperties": false,
+        "properties": {
+          "capacity": {
+            "title": "Capacity",
+            "type": "integer"
+          },
+          "cpu_count": {
+            "title": "Cpu Count",
+            "type": "integer"
+          },
+          "cpu_percent": {
+            "title": "Cpu Percent",
+            "type": "number"
+          },
+          "daemon_rss_mib": {
+            "title": "Daemon Rss Mib",
+            "type": "integer"
+          },
+          "disk_free_mib": {
+            "title": "Disk Free Mib",
+            "type": "integer"
+          },
+          "memory_available_mib": {
+            "title": "Memory Available Mib",
+            "type": "integer"
+          },
+          "memory_total_mib": {
+            "title": "Memory Total Mib",
+            "type": "integer"
+          },
+          "queued": {
+            "title": "Queued",
+            "type": "integer"
+          },
+          "reserved": {
+            "default": 0,
+            "title": "Reserved",
+            "type": "integer"
+          },
+          "sessions": {
+            "items": {
+              "$ref": "#/components/schemas/Lease"
+            },
+            "title": "Sessions",
+            "type": "array"
+          },
+          "warm_profiles": {
+            "items": {
+              "$ref": "#/components/schemas/WarmProfile"
+            },
+            "title": "Warm Profiles",
+            "type": "array"
+          }
+        },
+        "required": [
+          "sessions",
+          "capacity",
+          "queued",
+          "cpu_percent",
+          "cpu_count",
+          "memory_available_mib",
+          "memory_total_mib",
+          "disk_free_mib",
+          "daemon_rss_mib"
+        ],
+        "title": "Resources",
+        "type": "object"
+      },
+      "Rotate": {
+        "additionalProperties": false,
+        "properties": {
+          "op": {
+            "const": "rotate",
+            "title": "Op",
+            "type": "string"
+          },
+          "orientation": {
+            "enum": [
+              "portrait",
+              "left",
+              "right"
+            ],
+            "title": "Orientation",
+            "type": "string"
+          },
+          "pause_ms": {
+            "default": 0,
+            "description": "Delay before this step, capped during replay.",
+            "maximum": 3600000.0,
+            "minimum": 0.0,
+            "title": "Pause Ms",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "op",
+          "orientation"
+        ],
+        "title": "Rotate",
+        "type": "object"
+      },
+      "Runtime": {
+        "additionalProperties": false,
+        "properties": {
+          "abi": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Abi"
+          },
+          "api": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Api"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "models": {
+            "items": {
+              "$ref": "#/components/schemas/DeviceType"
+            },
+            "title": "Models",
+            "type": "array"
+          },
+          "tag": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Tag"
+          },
+          "version": {
+            "title": "Version",
+            "type": "string"
+          }
+        },
+        "required": [
+          "version",
+          "id",
+          "models"
+        ],
+        "title": "Runtime",
+        "type": "object"
+      },
+      "Scenario": {
+        "additionalProperties": false,
+        "properties": {
+          "bundle": {
+            "anyOf": [
+              {
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,254}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Bundle"
+          },
+          "steps": {
+            "items": {
+              "discriminator": {
+                "mapping": {
+                  "appearance": "#/components/schemas/Appearance",
+                  "key": "#/components/schemas/Key",
+                  "location": "#/components/schemas/Location",
+                  "long_press": "#/components/schemas/Touch",
+                  "permission": "#/components/schemas/Permission",
+                  "rotate": "#/components/schemas/Rotate",
+                  "screenshot": "#/components/schemas/Capture",
+                  "scroll": "#/components/schemas/Motion",
+                  "swipe": "#/components/schemas/Motion",
+                  "tap": "#/components/schemas/Touch",
+                  "type": "#/components/schemas/Text",
+                  "wait": "#/components/schemas/Wait"
+                },
+                "propertyName": "op"
+              },
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/Touch"
+                },
+                {
+                  "$ref": "#/components/schemas/Motion"
+                },
+                {
+                  "$ref": "#/components/schemas/Text"
+                },
+                {
+                  "$ref": "#/components/schemas/Key"
+                },
+                {
+                  "$ref": "#/components/schemas/Wait"
+                },
+                {
+                  "$ref": "#/components/schemas/Capture"
+                },
+                {
+                  "$ref": "#/components/schemas/Appearance"
+                },
+                {
+                  "$ref": "#/components/schemas/Rotate"
+                },
+                {
+                  "$ref": "#/components/schemas/Location"
+                },
+                {
+                  "$ref": "#/components/schemas/Permission"
+                }
+              ]
+            },
+            "maxItems": 200,
+            "minItems": 1,
+            "title": "Steps",
+            "type": "array"
+          },
+          "version": {
+            "const": 1,
+            "default": 1,
+            "title": "Version",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "steps"
+        ],
+        "title": "Scenario",
+        "type": "object"
+      },
+      "Selector": {
+        "additionalProperties": false,
+        "properties": {
+          "contains": {
+            "default": false,
+            "title": "Contains",
+            "type": "boolean"
+          },
+          "identifier": {
+            "anyOf": [
+              {
+                "maxLength": 1024,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Identifier"
+          },
+          "index": {
+            "anyOf": [
+              {
+                "maximum": 10000.0,
+                "minimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Index"
+          },
+          "role": {
+            "anyOf": [
+              {
+                "maxLength": 64,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Role"
+          },
+          "text": {
+            "anyOf": [
+              {
+                "maxLength": 1024,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Text"
+          }
+        },
+        "title": "Selector",
+        "type": "object"
+      },
+      "Share": {
+        "additionalProperties": false,
+        "properties": {
+          "expires": {
+            "default": 900,
+            "description": "Lifetime of the GET URL in seconds.",
+            "maximum": 86400.0,
+            "minimum": 1.0,
+            "title": "Expires",
+            "type": "integer"
+          },
+          "target": {
+            "default": "local",
+            "enum": [
+              "local",
+              "s3",
+              "r2"
+            ],
+            "title": "Target",
+            "type": "string"
+          }
+        },
+        "title": "Share",
+        "type": "object"
+      },
+      "Started": {
+        "additionalProperties": false,
+        "properties": {
+          "canvas": {
+            "default": "native",
+            "enum": [
+              "native",
+              "story",
+              "square",
+              "wide"
+            ],
+            "title": "Canvas",
+            "type": "string"
+          },
+          "recording": {
+            "title": "Recording",
+            "type": "string"
+          },
+          "touches": {
+            "default": false,
+            "title": "Touches",
+            "type": "boolean"
+          },
+          "trim_idle": {
+            "default": false,
+            "title": "Trim Idle",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "recording"
+        ],
+        "title": "Started",
+        "type": "object"
+      },
+      "Stopped": {
+        "additionalProperties": false,
+        "properties": {
+          "bundle": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,254}$",
+            "title": "Bundle",
+            "type": "string"
+          },
+          "stopped": {
+            "title": "Stopped",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "bundle",
+          "stopped"
+        ],
+        "title": "Stopped",
+        "type": "object"
+      },
+      "Text": {
+        "additionalProperties": false,
+        "properties": {
+          "op": {
+            "const": "type",
+            "title": "Op",
+            "type": "string"
+          },
+          "pause_ms": {
+            "default": 0,
+            "description": "Delay before this step, capped during replay.",
+            "maximum": 3600000.0,
+            "minimum": 0.0,
+            "title": "Pause Ms",
+            "type": "integer"
+          },
+          "sensitive": {
+            "default": false,
+            "description": "Omit text from the journal. This prevents automatic replay.",
+            "title": "Sensitive",
+            "type": "boolean"
+          },
+          "text": {
+            "maxLength": 1024,
+            "minLength": 1,
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "op",
+          "text"
+        ],
+        "title": "Text",
+        "type": "object"
+      },
+      "Touch": {
+        "additionalProperties": false,
+        "properties": {
+          "duration": {
+            "default": 0.8,
+            "maximum": 5.0,
+            "minimum": 0.1,
+            "title": "Duration",
+            "type": "number"
+          },
+          "op": {
+            "enum": [
+              "tap",
+              "long_press"
+            ],
+            "title": "Op",
+            "type": "string"
+          },
+          "pause_ms": {
+            "default": 0,
+            "description": "Delay before this step, capped during replay.",
+            "maximum": 3600000.0,
+            "minimum": 0.0,
+            "title": "Pause Ms",
+            "type": "integer"
+          },
+          "target": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Point"
+              },
+              {
+                "$ref": "#/components/schemas/Selector"
+              }
+            ],
+            "title": "Target"
+          },
+          "timeout": {
+            "default": 4,
+            "maximum": 30.0,
+            "minimum": 0.0,
+            "title": "Timeout",
+            "type": "number"
+          }
+        },
+        "required": [
+          "op",
+          "target"
+        ],
+        "title": "Touch",
+        "type": "object"
+      },
+      "TouchTrace": {
+        "additionalProperties": false,
+        "properties": {
+          "duration": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Duration"
+          },
+          "size": {
+            "maxItems": 2,
+            "minItems": 2,
+            "prefixItems": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "title": "Size",
+            "type": "array"
+          },
+          "x": {
+            "title": "X",
+            "type": "number"
+          },
+          "x2": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "X2"
+          },
+          "y": {
+            "title": "Y",
+            "type": "number"
+          },
+          "y2": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Y2"
+          }
+        },
+        "required": [
+          "size",
+          "x",
+          "y"
+        ],
+        "title": "TouchTrace",
+        "type": "object"
+      },
+      "Tree": {
+        "additionalProperties": false,
+        "properties": {
+          "root": {
+            "$ref": "#/components/schemas/Element"
+          }
+        },
+        "required": [
+          "root"
+        ],
+        "title": "Tree",
+        "type": "object"
+      },
+      "Wait": {
+        "additionalProperties": false,
+        "properties": {
+          "op": {
+            "const": "wait",
+            "title": "Op",
+            "type": "string"
+          },
+          "pause_ms": {
+            "default": 0,
+            "description": "Delay before this step, capped during replay.",
+            "maximum": 3600000.0,
+            "minimum": 0.0,
+            "title": "Pause Ms",
+            "type": "integer"
+          },
+          "target": {
+            "$ref": "#/components/schemas/Selector"
+          },
+          "timeout": {
+            "default": 8,
+            "maximum": 30.0,
+            "minimum": 0.0,
+            "title": "Timeout",
+            "type": "number"
+          }
+        },
+        "required": [
+          "op",
+          "target"
+        ],
+        "title": "Wait",
+        "type": "object"
+      },
+      "Warm": {
+        "additionalProperties": false,
+        "properties": {
+          "android": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Android"
+          },
+          "ios": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ios"
+          },
+          "model": {
+            "title": "Model",
+            "type": "string"
+          },
+          "provider": {
+            "default": "ios",
+            "enum": [
+              "ios",
+              "android"
+            ],
+            "title": "Provider",
+            "type": "string"
+          },
+          "ready_ms": {
+            "title": "Ready Ms",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "model",
+          "ready_ms"
+        ],
+        "title": "Warm",
+        "type": "object"
+      },
+      "WarmProfile": {
+        "additionalProperties": false,
+        "properties": {
+          "android": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Android"
+          },
+          "image": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Image"
+          },
+          "ios": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ios"
+          },
+          "model": {
+            "title": "Model",
+            "type": "string"
+          },
+          "provider": {
+            "enum": [
+              "ios",
+              "android"
+            ],
+            "title": "Provider",
+            "type": "string"
+          },
+          "snapshot": {
+            "default": false,
+            "title": "Snapshot",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "provider",
+          "model"
+        ],
+        "title": "WarmProfile",
+        "type": "object"
+      },
+      "ios_replay__catalog__Catalog": {
+        "additionalProperties": false,
+        "properties": {
+          "providers": {
+            "items": {
+              "$ref": "#/components/schemas/Descriptor"
+            },
+            "title": "Providers",
+            "type": "array"
+          }
+        },
+        "required": [
+          "providers"
+        ],
+        "title": "Catalog",
+        "type": "object"
+      },
+      "ios_replay__responses__Catalog": {
+        "additionalProperties": false,
+        "properties": {
+          "runtimes": {
+            "items": {
+              "$ref": "#/components/schemas/Runtime"
+            },
+            "title": "Runtimes",
+            "type": "array"
+          }
+        },
+        "required": [
+          "runtimes"
+        ],
+        "title": "Catalog",
+        "type": "object"
+      }
+    },
+    "securitySchemes": {
+      "HTTPBearer": {
+        "scheme": "bearer",
+        "type": "http"
+      }
+    }
+  },
+  "info": {
+    "description": "Private iOS and Android sessions. Coordinates use iOS points or Android pixels. Upload one zipped simulator .app or one APK. After deletion only retained artifacts can be read.",
+    "title": "Tapirun",
+    "version": "1.0.0-rc.17"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/share/{sid}/{name}": {
+      "get": {
+        "description": "Fetch only the signed file revision before expiry. No bearer token required.",
+        "operationId": "signed_download_share__sid___name__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "sid",
+            "required": true,
+            "schema": {
+              "title": "Sid",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "title": "Name",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "v",
+            "required": true,
+            "schema": {
+              "title": "V",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "expires",
+            "required": true,
+            "schema": {
+              "title": "Expires",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "signature",
+            "required": true,
+            "schema": {
+              "title": "Signature",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "format": "binary",
+                  "type": "string"
+                }
+              },
+              "image/jpeg": {
+                "schema": {
+                  "format": "binary",
+                  "type": "string"
+                }
+              },
+              "image/png": {
+                "schema": {
+                  "format": "binary",
+                  "type": "string"
+                }
+              },
+              "text/html": {
+                "schema": {
+                  "format": "binary",
+                  "type": "string"
+                }
+              },
+              "text/plain": {
+                "schema": {
+                  "format": "binary",
+                  "type": "string"
+                }
+              },
+              "video/mp4": {
+                "schema": {
+                  "format": "binary",
+                  "type": "string"
+                }
+              }
+            },
+            "description": "Complete artifact"
+          },
+          "206": {
+            "description": "Partial content for a byte range"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "410": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            },
+            "description": "Gone"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          }
+        },
+        "summary": "Signed Download",
+        "tags": [
+          "Artifacts"
+        ]
+      }
+    },
+    "/v1/devices": {
+      "get": {
+        "description": "Installed runtimes and supported profiles. Never lists personal devices.",
+        "operationId": "devices_v1_devices_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "provider",
+            "required": false,
+            "schema": {
+              "default": "ios",
+              "enum": [
+                "ios",
+                "android",
+                "vm"
+              ],
+              "title": "Provider",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ios_replay__responses__Catalog"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            },
+            "description": "Invalid bearer token"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            },
+            "description": "Invalid request or unsupported device"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            },
+            "description": "Stable provider error code and message"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Devices",
+        "tags": [
+          "Host"
+        ]
+      }
+    },
+    "/v1/doctor": {
+      "get": {
+        "operationId": "check_host_v1_doctor_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Diagnosis"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            },
+            "description": "Invalid bearer token"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            },
+            "description": "Invalid request or unsupported device"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            },
+            "description": "Stable provider error code and message"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Check Host",
+        "tags": [
+          "Host"
+        ]
+      }
+    },
+    "/v1/prewarm": {
+      "delete": {
+        "description": "Release only unclaimed devices.",
+        "operationId": "cool_v1_prewarm_delete",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Released"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            },
+            "description": "Invalid bearer token"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            },
+            "description": "Invalid request or unsupported device"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            },
+            "description": "Stable provider error code and message"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Cool",
+        "tags": [
+          "Sessions"
+        ]
+      },
+      "post": {
+        "description": "Reserve one fresh device until a matching creation or expiry.",
+        "operationId": "prewarm_v1_prewarm_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Create"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Warm"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            },
+            "description": "Invalid bearer token"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            },
+            "description": "Invalid request or unsupported device"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            },
+            "description": "Stable provider error code and message"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Prewarm",
+        "tags": [
+          "Sessions"
+        ]
+      }
+    },
+    "/v1/products": {
+      "get": {
+        "description": "List the simulator builds in IOS_REPLAY_APPS_DIR. Empty by default.",
+        "operationId": "builds_v1_products_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Products"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            },
+            "description": "Invalid bearer token"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            },
+            "description": "Invalid request or unsupported device"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            },
+            "description": "Stable provider error code and message"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Builds",
+        "tags": [
+          "Apps"
+        ]
+      }
+    },
+    "/v1/providers": {
+      "get": {
+        "description": "Configured backends and supported actions. Use sessions for free capacity.",
+        "operationId": "providers_v1_providers_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ios_replay__catalog__Catalog"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            },
+            "description": "Invalid bearer token"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            },
+            "description": "Invalid request or unsupported device"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            },
+            "description": "Stable provider error code and message"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Providers",
+        "tags": [
+          "Host"
+        ]
+      }
+    },
+    "/v1/sessions": {
+      "get": {
+        "operationId": "list_sessions_v1_sessions_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Leases"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            },
+            "description": "Invalid bearer token"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            },
+            "description": "Invalid request or unsupported device"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            },
+            "description": "Stable provider error code and message"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "List Sessions",
+        "tags": [
+          "Sessions"
+        ]
+      },
+      "post": {
+        "description": "Wait for a slot, create a new device and return once its UI runner is ready.",
+        "operationId": "create_session_v1_sessions_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/Create"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Options"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Created"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            },
+            "description": "Invalid bearer token"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            },
+            "description": "Invalid request or unsupported device"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            },
+            "description": "No slot available or queue timeout"
+          },
+          "507": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            },
+            "description": "Insufficient disk space"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            },
+            "description": "Stable provider error code and message"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Create Session",
+        "tags": [
+          "Sessions"
+        ]
+      }
+    },
+    "/v1/sessions/{sid}": {
+      "delete": {
+        "description": "Release only this session's device. Stop recording before deletion to save the MP4.",
+        "operationId": "delete_session_v1_sessions__sid__delete",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "sid",
+            "required": true,
+            "schema": {
+              "title": "Sid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Lease"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            },
+            "description": "Invalid bearer token"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            },
+            "description": "Invalid request or unsupported device"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            },
+            "description": "Stable provider error code and message"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Delete Session",
+        "tags": [
+          "Sessions"
+        ]
+      },
+      "get": {
+        "operationId": "session_info_v1_sessions__sid__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "sid",
+            "required": true,
+            "schema": {
+              "title": "Sid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Lease"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            },
+            "description": "Invalid bearer token"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            },
+            "description": "Invalid request or unsupported device"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            },
+            "description": "Stable provider error code and message"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Session Info",
+        "tags": [
+          "Sessions"
+        ]
+      }
+    },
+    "/v1/sessions/{sid}/actions": {
+      "post": {
+        "description": "Tap, long press, swipe, scroll, type, key, wait for an AX selector, or save a screenshot.",
+        "operationId": "action_v1_sessions__sid__actions_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "sid",
+            "required": true,
+            "schema": {
+              "title": "Sid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "discriminator": {
+                  "mapping": {
+                    "appearance": "#/components/schemas/Appearance",
+                    "key": "#/components/schemas/Key",
+                    "location": "#/components/schemas/Location",
+                    "long_press": "#/components/schemas/Touch",
+                    "permission": "#/components/schemas/Permission",
+                    "rotate": "#/components/schemas/Rotate",
+                    "screenshot": "#/components/schemas/Capture",
+                    "scroll": "#/components/schemas/Motion",
+                    "swipe": "#/components/schemas/Motion",
+                    "tap": "#/components/schemas/Touch",
+                    "type": "#/components/schemas/Text",
+                    "wait": "#/components/schemas/Wait"
+                  },
+                  "propertyName": "op"
+                },
+                "oneOf": [
+                  {
+                    "$ref": "#/components/schemas/Touch"
+                  },
+                  {
+                    "$ref": "#/components/schemas/Motion"
+                  },
+                  {
+                    "$ref": "#/components/schemas/Text"
+                  },
+                  {
+                    "$ref": "#/components/schemas/Key"
+                  },
+                  {
+                    "$ref": "#/components/schemas/Wait"
+                  },
+                  {
+                    "$ref": "#/components/schemas/Capture"
+                  },
+                  {
+                    "$ref": "#/components/schemas/Appearance"
+                  },
+                  {
+                    "$ref": "#/components/schemas/Rotate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/Location"
+                  },
+                  {
+                    "$ref": "#/components/schemas/Permission"
+                  }
+                ],
+                "title": "Step"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ActionResult"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            },
+            "description": "Invalid bearer token"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            },
+            "description": "Invalid request or unsupported device"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            },
+            "description": "Stable provider error code and message"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Action",
+        "tags": [
+          "Automation"
+        ]
+      }
+    },
+    "/v1/sessions/{sid}/artifacts": {
+      "get": {
+        "operationId": "artifacts_v1_sessions__sid__artifacts_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "sid",
+            "required": true,
+            "schema": {
+              "title": "Sid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Artifacts"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            },
+            "description": "Invalid bearer token"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            },
+            "description": "Invalid request or unsupported device"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            },
+            "description": "Stable provider error code and message"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Artifacts",
+        "tags": [
+          "Artifacts"
+        ]
+      }
+    },
+    "/v1/sessions/{sid}/artifacts/{name}": {
+      "get": {
+        "description": "Download a retained file, including after device deletion. Supports HTTP Range.",
+        "operationId": "download_v1_sessions__sid__artifacts__name__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "sid",
+            "required": true,
+            "schema": {
+              "title": "Sid",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "title": "Name",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "format": "binary",
+                  "type": "string"
+                }
+              },
+              "image/jpeg": {
+                "schema": {
+                  "format": "binary",
+                  "type": "string"
+                }
+              },
+              "image/png": {
+                "schema": {
+                  "format": "binary",
+                  "type": "string"
+                }
+              },
+              "text/html": {
+                "schema": {
+                  "format": "binary",
+                  "type": "string"
+                }
+              },
+              "text/plain": {
+                "schema": {
+                  "format": "binary",
+                  "type": "string"
+                }
+              },
+              "video/mp4": {
+                "schema": {
+                  "format": "binary",
+                  "type": "string"
+                }
+              }
+            },
+            "description": "Complete artifact"
+          },
+          "206": {
+            "description": "Partial content for a byte range"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            },
+            "description": "Invalid bearer token"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            },
+            "description": "Invalid request or unsupported device"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            },
+            "description": "Stable provider error code and message"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Download",
+        "tags": [
+          "Artifacts"
+        ]
+      }
+    },
+    "/v1/sessions/{sid}/artifacts/{name}/share": {
+      "post": {
+        "description": "Sign a relative local URL, or explicitly copy to the configured private bucket.",
+        "operationId": "share_artifact_v1_sessions__sid__artifacts__name__share_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "sid",
+            "required": true,
+            "schema": {
+              "title": "Sid",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "title": "Name",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/Share"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Options"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Link"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            },
+            "description": "Invalid bearer token"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            },
+            "description": "Invalid request or unsupported device"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            },
+            "description": "Stable provider error code and message"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Share Artifact",
+        "tags": [
+          "Artifacts"
+        ]
+      }
+    },
+    "/v1/sessions/{sid}/boot": {
+      "post": {
+        "operationId": "boot_v1_sessions__sid__boot_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "sid",
+            "required": true,
+            "schema": {
+              "title": "Sid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Lease"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            },
+            "description": "Invalid bearer token"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            },
+            "description": "Invalid request or unsupported device"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            },
+            "description": "Stable provider error code and message"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Boot",
+        "tags": [
+          "Sessions"
+        ]
+      }
+    },
+    "/v1/sessions/{sid}/inspect": {
+      "get": {
+        "description": "Compact on-screen nodes, or the full hierarchical accessibility tree.",
+        "operationId": "inspect_ui_v1_sessions__sid__inspect_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "sid",
+            "required": true,
+            "schema": {
+              "title": "Sid",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "full",
+            "required": false,
+            "schema": {
+              "default": false,
+              "title": "Full",
+              "type": "boolean"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 80,
+              "maximum": 500,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/CompactTree"
+                    },
+                    {
+                      "$ref": "#/components/schemas/Tree"
+                    }
+                  ],
+                  "title": "Response Inspect Ui V1 Sessions  Sid  Inspect Get"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            },
+            "description": "Invalid bearer token"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            },
+            "description": "Invalid request or unsupported device"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            },
+            "description": "Stable provider error code and message"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Inspect Ui",
+        "tags": [
+          "Automation"
+        ]
+      }
+    },
+    "/v1/sessions/{sid}/install": {
+      "post": {
+        "description": "Send a zipped simulator .app or a standalone Android APK with Content-Length (512 MiB max).",
+        "operationId": "install_v1_sessions__sid__install_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "sid",
+            "required": true,
+            "schema": {
+              "title": "Sid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/vnd.android.package-archive": {
+              "schema": {
+                "format": "binary",
+                "type": "string"
+              }
+            },
+            "application/zip": {
+              "schema": {
+                "format": "binary",
+                "type": "string"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Application"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            },
+            "description": "Invalid bearer token"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            },
+            "description": "Invalid request or unsupported device"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            },
+            "description": "Stable provider error code and message"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Install",
+        "tags": [
+          "Apps"
+        ]
+      }
+    },
+    "/v1/sessions/{sid}/install-product": {
+      "post": {
+        "description": "Install by exact catalog name without sending the Mac's build through the client.",
+        "operationId": "install_product_v1_sessions__sid__install_product_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "sid",
+            "required": true,
+            "schema": {
+              "title": "Sid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Product"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Application"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            },
+            "description": "Invalid bearer token"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            },
+            "description": "Invalid request or unsupported device"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            },
+            "description": "Stable provider error code and message"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Install Product",
+        "tags": [
+          "Apps"
+        ]
+      }
+    },
+    "/v1/sessions/{sid}/launch": {
+      "post": {
+        "operationId": "launch_v1_sessions__sid__launch_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "sid",
+            "required": true,
+            "schema": {
+              "title": "Sid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Application"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Launched"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            },
+            "description": "Invalid bearer token"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            },
+            "description": "Invalid request or unsupported device"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            },
+            "description": "Stable provider error code and message"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Launch",
+        "tags": [
+          "Apps"
+        ]
+      }
+    },
+    "/v1/sessions/{sid}/logs": {
+      "get": {
+        "description": "Read the current app's process status and console. Optionally add simulator unified logs.",
+        "operationId": "logs_v1_sessions__sid__logs_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "sid",
+            "required": true,
+            "schema": {
+              "title": "Sid",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "lines",
+            "required": false,
+            "schema": {
+              "default": 100,
+              "maximum": 1000,
+              "minimum": 1,
+              "title": "Lines",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "unified",
+            "required": false,
+            "schema": {
+              "default": false,
+              "title": "Unified",
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Logs"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            },
+            "description": "Invalid bearer token"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            },
+            "description": "Invalid request or unsupported device"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            },
+            "description": "Stable provider error code and message"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Logs",
+        "tags": [
+          "Apps"
+        ]
+      }
+    },
+    "/v1/sessions/{sid}/record/start": {
+      "post": {
+        "operationId": "record_start_v1_sessions__sid__record_start_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "sid",
+            "required": true,
+            "schema": {
+              "title": "Sid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/Recording"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Options"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Started"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            },
+            "description": "Invalid bearer token"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            },
+            "description": "Invalid request or unsupported device"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            },
+            "description": "Stable provider error code and message"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Record Start",
+        "tags": [
+          "Video"
+        ]
+      }
+    },
+    "/v1/sessions/{sid}/record/stop": {
+      "post": {
+        "description": "Finish recording and return MP4, thumbnail, actions JSON and metadata descriptors.",
+        "operationId": "record_stop_v1_sessions__sid__record_stop_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "sid",
+            "required": true,
+            "schema": {
+              "title": "Sid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Movie"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            },
+            "description": "Invalid bearer token"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            },
+            "description": "Invalid request or unsupported device"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            },
+            "description": "Stable provider error code and message"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Record Stop",
+        "tags": [
+          "Video"
+        ]
+      }
+    },
+    "/v1/sessions/{sid}/replay": {
+      "post": {
+        "description": "Run and record up to 200 actions on the foreground app, initially in the expected state.",
+        "operationId": "replay_v1_sessions__sid__replay_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "sid",
+            "required": true,
+            "schema": {
+              "title": "Sid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Replay"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Movie"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            },
+            "description": "Invalid bearer token"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            },
+            "description": "Invalid request or unsupported device"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            },
+            "description": "Stable provider error code and message"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Replay",
+        "tags": [
+          "Video"
+        ]
+      }
+    },
+    "/v1/sessions/{sid}/report": {
+      "post": {
+        "description": "Generate a self-contained HTML report with videos, screenshots and a seekable timeline.",
+        "operationId": "session_report_v1_sessions__sid__report_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "sid",
+            "required": true,
+            "schema": {
+              "title": "Sid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Report"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            },
+            "description": "Invalid bearer token"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            },
+            "description": "Invalid request or unsupported device"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            },
+            "description": "Stable provider error code and message"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Session Report",
+        "tags": [
+          "Artifacts"
+        ]
+      }
+    },
+    "/v1/sessions/{sid}/reset": {
+      "post": {
+        "description": "Reset a session upload and launch it. Android clears package data.",
+        "operationId": "reset_v1_sessions__sid__reset_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "sid",
+            "required": true,
+            "schema": {
+              "title": "Sid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/Application"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "App"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Launched"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            },
+            "description": "Invalid bearer token"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            },
+            "description": "Invalid request or unsupported device"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            },
+            "description": "Stable provider error code and message"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Reset",
+        "tags": [
+          "Apps"
+        ]
+      }
+    },
+    "/v1/sessions/{sid}/shutdown": {
+      "post": {
+        "operationId": "shutdown_v1_sessions__sid__shutdown_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "sid",
+            "required": true,
+            "schema": {
+              "title": "Sid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Lease"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            },
+            "description": "Invalid bearer token"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            },
+            "description": "Invalid request or unsupported device"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            },
+            "description": "Stable provider error code and message"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Shutdown",
+        "tags": [
+          "Sessions"
+        ]
+      }
+    },
+    "/v1/sessions/{sid}/stop": {
+      "post": {
+        "operationId": "stop_v1_sessions__sid__stop_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "sid",
+            "required": true,
+            "schema": {
+              "title": "Sid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/Application"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "App"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Stopped"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            },
+            "description": "Invalid bearer token"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            },
+            "description": "Invalid request or unsupported device"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            },
+            "description": "Stable provider error code and message"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Stop",
+        "tags": [
+          "Apps"
+        ]
+      }
+    },
+    "/v1/sessions/{sid}/uninstall": {
+      "post": {
+        "description": "Only remove packages installed by this lease.",
+        "operationId": "uninstall_v1_sessions__sid__uninstall_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "sid",
+            "required": true,
+            "schema": {
+              "title": "Sid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Application"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Application"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            },
+            "description": "Invalid bearer token"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            },
+            "description": "Invalid request or unsupported device"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            },
+            "description": "Stable provider error code and message"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Uninstall",
+        "tags": [
+          "Apps"
+        ]
+      }
+    },
+    "/v1/stats": {
+      "get": {
+        "operationId": "stats_v1_stats_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Resources"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            },
+            "description": "Invalid bearer token"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            },
+            "description": "Invalid request or unsupported device"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            },
+            "description": "Stable provider error code and message"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Stats",
+        "tags": [
+          "Host"
+        ]
+      }
+    }
+  }
+}

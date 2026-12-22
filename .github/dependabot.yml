@@ -1,0 +1,28 @@
+version: 2
+updates:
+  # Copy an accepted workflow update to distribution/github, or the audit fails.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns:
+          - "*"
+  - package-ecosystem: cargo
+    directories:
+      - /native
+      - /native/cli
+      - /native/guest
+      - /native/lab
+      - /native/lab/linux
+      - /native/lab/pattern
+      - /native/live
+      - /native/package
+      - /native/sim-display
+    schedule:
+      interval: monthly
+    groups:
+      crates:
+        patterns:
+          - "*"

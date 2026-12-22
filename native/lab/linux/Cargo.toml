@@ -1,0 +1,15 @@
+[package]
+name = "tapirun-linux-check"
+edition = "2024"
+version = "0.1.0"
+license = "Apache-2.0"
+publish = false
+
+[workspace]
+[dependencies]
+libc = "0.2"
+serde_json = { version = "1", features = ["float_roundtrip"] }
+anyhow = "1"
+[target.'cfg(target_os = "linux")'.dependencies]
+kvm-ioctls = "0.24"
+vsock = "0.5"

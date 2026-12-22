@@ -1,0 +1,98 @@
+name: Release
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+env:
+  RUSTUP_TOOLCHAIN: "1.91.0"
+
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 45
+    env:
+      # The archives must not carry the paths of the build machine.
+      CFLAGS: -ffile-prefix-map=/Users/runner=build
+      RUSTFLAGS: --remap-path-prefix=/Users/runner=build
+      TAPIRUN_BUILD_REVISION: ${{ github.sha }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
+        with:
+          python-version: "3.13"
+      - run: rustup toolchain install 1.91.0 --profile minimal --target aarch64-apple-darwin,aarch64-unknown-linux-gnu,wasm32-unknown-unknown,x86_64-unknown-linux-gnu
+      - run: python -m pip install cargo-zigbuild==0.25.1 ziglang==0.14.1
+      - run: cargo install wasm-bindgen-cli --version 0.2.130 --locked
+      - run: cargo run --locked --manifest-path native/package/Cargo.toml -- web --out ${{ runner.temp }}/web
+        env:
+          CARGO_TARGET_DIR: ${{ runner.temp }}/target
+      - run: cargo build --release --locked --manifest-path native/cli/Cargo.toml --features live-web --target aarch64-apple-darwin
+        env:
+          CARGO_TARGET_DIR: ${{ runner.temp }}/target
+          TAPIRUN_WEB_DIR: ${{ runner.temp }}/web
+      # The suffix keeps the documented glibc floor. The release command checks it.
+      - run: cargo zigbuild --release --locked --manifest-path native/cli/Cargo.toml --features live-web --target x86_64-unknown-linux-gnu.2.28
+        env:
+          CARGO_TARGET_DIR: ${{ runner.temp }}/target
+          TAPIRUN_WEB_DIR: ${{ runner.temp }}/web
+      - run: cargo zigbuild --release --locked --manifest-path native/cli/Cargo.toml --features live-web --target aarch64-unknown-linux-gnu.2.28
+        env:
+          CARGO_TARGET_DIR: ${{ runner.temp }}/target
+          TAPIRUN_WEB_DIR: ${{ runner.temp }}/web
+      - run: cargo run --locked --manifest-path native/package/Cargo.toml -- inventory --out ${{ runner.temp }}/inventory
+        env:
+          CARGO_TARGET_DIR: ${{ runner.temp }}/target
+      - run: cargo run --locked --manifest-path native/package/Cargo.toml -- release --tree . --tag "$GITHUB_REF_NAME" --inventory ${{ runner.temp }}/inventory --target-dir ${{ runner.temp }}/target --out ${{ runner.temp }}/release
+        env:
+          CARGO_TARGET_DIR: ${{ runner.temp }}/target
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: release
+          path: ${{ runner.temp }}/release
+          if-no-files-found: error
+
+  # Only this job can attest a file, so it runs no code from the repository or
+  # from a crate.
+  attest:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      attestations: write
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          name: release
+          path: ${{ runner.temp }}/release
+      - uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: ${{ runner.temp }}/release/*
+
+  # Crates compile here. A file they changed would no longer match its attestation.
+  draft:
+    needs: attest
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          name: release
+          path: ${{ runner.temp }}/release
+      - run: rustup toolchain install 1.91.0 --profile minimal
+      - run: cargo build --locked --manifest-path native/package/Cargo.toml
+      # Checks every archive against SHA256SUMS before it uploads anything.
+      - run: cargo run --locked --manifest-path native/package/Cargo.toml -- draft --dir ${{ runner.temp }}/release --tag "$GITHUB_REF_NAME"
+        env:
+          GH_TOKEN: ${{ github.token }}

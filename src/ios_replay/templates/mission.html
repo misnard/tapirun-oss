@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; media-src 'self' file:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>$title · Tapirun</title>
+<style>
+:root {
+  color-scheme: light;
+  --ink: #192522; --sub: #53615c; --paper: #f7f8f5; --line: #dce2db;
+  --pine: #105941; --rust: #953d26;
+  background: var(--paper); color: var(--ink);
+  font: 16px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+* { box-sizing: border-box }
+body { margin: auto; padding: 0 clamp(16px,4vw,48px) 48px; max-width: 1280px; overflow-wrap: anywhere }
+h1,h2,h3,p,dd,ul { margin: 0 }
+header,.mast,.meta,.intro,footer { display: flex; align-items: center; justify-content: space-between; gap: 8px 20px; flex-wrap: wrap }
+.mast { padding: 24px 0; border-bottom: 1px solid var(--ink); font-size: .875rem; color: var(--sub) }
+.mast strong { font-size: 1.15rem; color: var(--ink); letter-spacing: -.04em }
+.mast strong::before { content: ""; display: inline-block; height: .6em; width: .6em; margin-right: .55em; background: var(--pine); box-shadow: .2em -.2em 0 #91c9ac }
+.intro { padding: 32px 0 15px; align-items: baseline }
+h1 { font-size: clamp(1.7rem,4vw,2.9rem); line-height: 1.12; letter-spacing: -.045em }
+.intro strong { font-size: 1.15rem }
+code { display: block; font: .78rem/1.45 ui-monospace, "SFMono-Regular", Consolas, monospace; color: var(--sub); overflow-wrap: anywhere }
+.meta { justify-content: flex-start; margin-top: 16px; color: var(--sub); font-size: .94rem }
+.meta span { border-left: 2px solid #8da49a; padding-left: 10px }
+section { margin-top: 40px }
+h2 { font-size: 1.4rem; letter-spacing: -.025em }
+h3 { font-size: 1.05rem }
+small { display: block; font-size: .875rem; color: var(--sub) }
+.runs { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,320px),1fr)); gap: 18px; margin-top: 14px; align-items: start }
+article { background: white; border: 1px solid var(--line); padding: clamp(15px,2vw,24px); border-radius: 12px; min-width: 0 }
+article header { padding-bottom: 16px; border-bottom: 1px solid var(--line) }
+article header strong { font-size: 1.55rem; font-variant-numeric: tabular-nums }
+.ok { color: var(--pine) }
+.bad { color: var(--rust) }
+video { display: block; width: 100%; height: clamp(310px,50vh,520px); margin-top: 16px; object-fit: contain; background: #19211f; border-radius: 6px }
+ul { padding: 0; list-style: none }
+.checks li { display: grid; grid-template-columns: 3.2em minmax(0,1fr); align-items: baseline; padding: 12px 0; gap: 10px }
+li + li, details, .files { border-top: 1px solid var(--line) }
+.checks span { font-size: .84rem; font-weight: 650 }
+.checks strong { font-size: .95rem; font-weight: 600 }
+.checks small { margin-top: 2px }
+.files li { padding: 12px 0 }
+.files code { margin-top: 4px }
+a { color: var(--pine); font-weight: 600; text-decoration-thickness: 1px; text-underline-offset: .22em }
+a:focus-visible,summary:focus-visible,video:focus-visible { outline: 3px solid #197653; outline-offset: 3px }
+a:hover { color: var(--ink) }
+summary { cursor: pointer; color: var(--sub); font-size: .93rem; padding: 12px 0 }
+details:last-child summary { padding-bottom: 0 }
+dt { font-size: .84rem; margin-top: 10px }
+.missing { margin: 16px 0; color: var(--sub) }
+footer { margin-top: 40px; border-top: 1px solid var(--ink); padding-top: 20px; font-size: .91rem }
+footer code { width: 100% }
+@media print {
+  :root { background: white }
+  article { break-inside: avoid }
+  video { display: none }
+}
+</style>
+</head>
+<body>
+<div class="mast"><strong>Tapirun</strong><span>Mission · Copie privée</span></div>
+<main>
+<div class="intro"><h1>$title</h1><strong>$state</strong></div>
+<code>$mid</code>
+<div class="meta"><span>Décompte · $minutes min</span><span>$returned</span><span>Fichiers vérifiés à la collecte · $count</span></div>
+$runs
+</main>
+<footer><a href="$manifest" target="_blank" rel="noopener noreferrer">Manifeste JSON</a><small>Conservez la page et les dossiers de fichiers ensemble.</small><code>SHA-256 · $checksum</code></footer>
+</body>
+</html>

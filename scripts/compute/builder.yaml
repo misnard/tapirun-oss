@@ -1,0 +1,15 @@
+vmType: vz
+arch: aarch64
+cpus: 2
+memory: 2GiB
+disk: 7GiB
+plain: true
+mounts: []
+ssh:
+  loadDotSSHPubKeys: false
+  forwardAgent: false
+propagateProxyEnv: false
+images:
+- location: https://cloud.debian.org/images/cloud/trixie/20261209-2687/debian-13-genericcloud-arm64-20261209-2687.qcow2
+  arch: aarch64
+  digest: sha512:ecb250c842fa90a6053f0c7c6967e114337b49cd293d5cca2bf2ae2944de706b18d7f2f32f7b8ed54fb73357c14609c8dea4314f5a0c79b5cf6835bcf72a4911

@@ -1,0 +1,22 @@
+[package]
+name = "tapirun-pattern"
+edition = "2024"
+version = "0.1.0"
+license = "Apache-2.0"
+publish = false
+[workspace]
+
+[lib]
+crate-type = ["rlib","cdylib"]
+
+[target.'cfg(target_os = "android")'.dependencies]
+ndk-sys = "0.6"
+
+[target.'cfg(target_os = "ios")'.dependencies]
+objc2 = "0.6"
+objc2-foundation = {version="0.3",default-features=false,features=["NSObject","NSString","NSTimer","NSObjCRuntime"]}
+objc2-core-foundation = {version="0.3",default-features=false,features=["CFCGTypes"]}
+objc2-ui-kit = {version="0.3",default-features=false,features=["UIApplication","UIWindow","UIView","UIResponder","UIScreen","UIViewController","UIColor","UIGraphics","objc2-core-foundation"]}
+
+[profile.release]
+strip=true

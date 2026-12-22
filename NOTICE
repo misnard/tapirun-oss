@@ -1,0 +1,9 @@
+Tapirun
+Copyright 2026 Tapirun contributors
+
+Tapirun includes the historical ios-replay and ios_replay interfaces,
+the simulator drivers and the Sentiers example.
+
+The project's original work in this distribution is licensed under the
+Apache License, Version 2.0. Third-party components retain their own
+licenses and notices.

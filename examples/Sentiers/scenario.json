@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "bundle": "fr.sentiers.carnet",
+  "steps": [
+    {"op": "wait", "target": {"text": "Où partir ?"}},
+    {"op": "screenshot", "width": 804},
+    {"op": "tap", "target": {"text": "Lac d’Anterne"}},
+    {"op": "tap", "target": {"text": "Ajouter aux favoris"}},
+    {"op": "wait", "target": {"text": "Retirer des favoris"}},
+    {"op": "screenshot", "format": "jpeg", "width": 804},
+    {"op": "tap", "target": {"text": "Préparer ma sortie"}},
+    {"op": "tap", "target": {"text": "Prénom"}},
+    {"op": "type", "text": "Camille"},
+    {"op": "key", "key": "return"},
+    {"op": "tap", "target": {"identifier": "Increment"}},
+    {"op": "wait", "target": {"text": "2 marcheurs"}},
+    {"op": "screenshot", "width": 804},
+    {"op": "tap", "target": {"text": "Créer ma liste"}},
+    {"op": "wait", "target": {"text": "Sortie de Camille"}},
+    {"op": "tap", "target": {"text": "Gourde"}},
+    {"op": "wait", "target": {"text": "1 / 12", "contains": true}},
+    {"op": "screenshot", "format": "jpeg", "width": 804},
+    {"op": "swipe", "direction": "up"},
+    {"op": "wait", "target": {"text": "Voir mes favoris"}},
+    {"op": "tap", "target": {"text": "Voir mes favoris"}},
+    {"op": "wait", "target": {"text": "Mes favoris"}},
+    {"op": "wait", "target": {"text": "Lac d’Anterne", "role": "button"}},
+    {"op": "screenshot", "width": 804}
+  ]
+}
