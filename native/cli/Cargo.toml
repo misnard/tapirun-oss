@@ -18,9 +18,9 @@ futures-util = "0.3"
 subtle = "2"
 image = { version = "0.25", default-features = false, features = ["jpeg", "png"] }
 url = "2"
-base64 = "0.22"
+base64 = "0.23"
 clap = { version = "4.6", features = ["derive"] }
-getrandom = "0.3"
+getrandom = "0.4"
 icu_normalizer = { version = "2.1", default-features = false, features = ["compiled_data"] }
 percent-encoding = "2"
 regex = "1"
@@ -32,7 +32,7 @@ rustix = { version = "1", features = ["event", "fs", "process", "termios"] }
 serde = { version = "1", features = ["derive"] }
 serde_json = { version = "1", features = ["preserve_order", "float_roundtrip"] }
 sha2 = "0.11"
-signal-hook = "0.3.18"
+signal-hook = "0.4.6"
 tapirun-artifact = { version = "0.1.0", path = "../artifact" }
 tempfile = "3"
 toml = "1"
@@ -40,7 +40,7 @@ webpki = { package = "rustls-webpki", version = "0.103", features = ["ring"] }
 zip = { version = "9.10", default-features = false, features = ["deflate-flate2-zlib-rs"] }
 
 [target.'cfg(target_os = "linux")'.dependencies]
-kvm-ioctls = "0.24"
+kvm-ioctls = "0.25"
 
 [profile.release]
 strip = true
