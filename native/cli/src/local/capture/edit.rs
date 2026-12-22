@@ -100,7 +100,9 @@ fn graph(duration: f64, cuts: &Cuts, events: &[Value], canvas: &str) -> Result<(
             expression("T", &shifts)
         ));
     }
-    graph.push_str(&format!(",scale='min(iw,1080)':-2:flags=lanczos,tpad=stop_mode=clone:stop_duration={length:.4},fps=30,trim=duration={length:.4},setsar=1"));
+    // On FFmpeg 7, select can leave tpad without a frame rate. Set the
+    // time base first and keep even a single short frame at end of input.
+    graph.push_str(&format!(",scale='min(iw,1080)':-2:flags=lanczos,fps=30:eof_action=pass,tpad=stop_mode=clone:stop_duration={length:.4},trim=duration={length:.4},setsar=1"));
     let marker = overlay(events);
     if !marker.is_empty() {
         graph.push_str("[base];[base][1:v]");
@@ -272,6 +274,60 @@ pub(super) fn publish(rec: &mut Recorder, lease: &Lease, duration: f64) -> Resul
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    #[ignore = "uses the system ffmpeg, libx264 and ffprobe binaries"]
+    fn trimmed_recording_keeps_its_duration_when_the_device_stops_early() {
+        // The device produced 1.5 s of video during a 1.8 s recording.
+        // Removing 0.4 s of idle time must leave a 1.4 s, 42-frame movie.
+        for (input, elapsed, cuts, expected, frames) in [
+            (
+                "testsrc2=s=160x320:r=30:duration=1.5",
+                1.8,
+                vec![(0.25, 0.65)],
+                1.4,
+                42,
+            ),
+            (
+                "testsrc2=s=160x320:r=120:duration=0.008",
+                0.5,
+                vec![],
+                0.5,
+                15,
+            ),
+        ] {
+            let dir = tempfile::tempdir().unwrap();
+            let movie = dir.path().join("trimmed.mp4");
+            let (filters, overlay) = graph(elapsed, &cuts, &[], "native").unwrap();
+            assert!(!overlay);
+            run(
+                clean("ffmpeg")
+                    .args([
+                        "-nostdin",
+                        "-v",
+                        "error",
+                        "-f",
+                        "lavfi",
+                        "-i",
+                        input,
+                        "-filter_complex",
+                        &filters,
+                        "-map",
+                        "[out]",
+                        "-an",
+                        "-threads",
+                        "1",
+                        "-c:v",
+                        "libx264",
+                    ])
+                    .arg(&movie),
+                20,
+            )
+            .unwrap();
+            let proof = analyze(&movie, expected).unwrap();
+            assert_eq!(proof["decoded"], frames);
+        }
+    }
+
     #[test]
     fn rc14_sparse_capture_and_graph() {
         let events = json!([{"op":"wait","time":0.0,"duration":2.4},{"op":"screenshot","time":2.7,"duration":2.0},{"op":"tap","time":4.8,"gesture_time":5.2,"duration":0.6,"touch":{"x":200,"y":400,"size":[400,800]}}]);
