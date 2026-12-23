@@ -365,12 +365,39 @@ pub(super) fn review(root: &Path, chosen: Option<&str>) -> Result<Value> {
             Ok(m) => {
                 if m["build_sha256"] != r["build_sha256"]
                     || m["scenario_sha256"] != r["scenario_sha256"]
-                    || !(m["version"] == 1
-                        || m["version"] == 2 && m["result"] == result_snapshot(&r))
+                    || !(m["version"] == 1 || m["version"] == 2)
                 {
                     return Err(integrity());
                 }
+                // A screenshot can seal files before the service stops. Its
+                // snapshot predates recovery and cannot certify a final result.
+                // Keep checking those files, but expose no unverified steps.
+                let interrupted = r["recovered"] == true
+                    && r["category"] == "interruption"
+                    && r["passed"] == false;
+                if !interrupted && m["version"] == 2 && m["result"] != result_snapshot(&r) {
+                    return Err(integrity());
+                }
                 let artifacts = m["artifacts"].as_array().unwrap();
+                for d in artifacts {
+                    if open(&dir, d).is_ok() {
+                        verified += 1;
+                    } else {
+                        issues.push(
+                            json!({"session":sid,"file":d["name"],"error":"integrity_error"}),
+                        );
+                    }
+                }
+                if interrupted {
+                    proven = false;
+                    issues.push(json!({"session":sid,"error":"interrupted"}));
+                    runs.push(json!({
+                        "id":sid, "provider":r["provider"], "clean":r["clean"],
+                        "recovered":true, "passed":false, "category":"interruption",
+                        "error":{"code":"interrupted"}, "manifest":dir.join("manifest.json")
+                    }));
+                    continue;
+                }
                 for step in r["steps"].as_array().into_iter().flatten() {
                     if let Some(name) = step["file"].as_str()
                         && !artifacts.iter().any(|a| {
@@ -385,15 +412,6 @@ pub(super) fn review(root: &Path, chosen: Option<&str>) -> Result<Value> {
                 proven &= complete;
                 if r["passed"] == true && !complete {
                     issues.push(json!({"session":sid,"error":"incomplete_scenario"}));
-                }
-                for d in artifacts {
-                    if open(&dir, d).is_ok() {
-                        verified += 1;
-                    } else {
-                        issues.push(
-                            json!({"session":sid,"file":d["name"],"error":"integrity_error"}),
-                        );
-                    }
                 }
                 for k in ["video", "report"] {
                     if !artifacts.contains(&r[k]) {

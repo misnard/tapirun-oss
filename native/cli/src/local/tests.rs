@@ -1071,14 +1071,49 @@ fn own_app_submission_survives_a_lost_reply_and_a_killed_service() {
         let report = next.result(&next.cfg.id, mid).unwrap();
         assert_eq!(report["passed"], false, "{stage}");
         assert_eq!(report["complete"], false, "{stage}");
+        if stage == "testing" {
+            let run = &report["runs"][0];
+            assert_eq!(run["error"]["code"], "interrupted");
+            assert!(run["steps"].is_null());
+            assert_eq!(report["issues"][0]["error"], "interrupted");
+            assert!(report["verified"].as_u64().unwrap() > 0);
+            let files = proof::listing(&next, &next.cfg.id, sid).unwrap();
+            let screen = files["artifacts"]
+                .as_array()
+                .unwrap()
+                .iter()
+                .find_map(|f| f["name"].as_str().filter(|n| n.starts_with("screen-")))
+                .unwrap();
+            let dir = root.join("results").join(sid);
+            fs::write(dir.join("files").join(screen), b"changed").unwrap();
+            let changed = next.result(&next.cfg.id, mid).unwrap();
+            let issues = changed["issues"].as_array().unwrap();
+            assert!(
+                issues.iter().any(|issue| {
+                    issue["error"] == "integrity_error" && issue["file"] == screen
+                })
+            );
+            // A recovered run can never use the checkpoint to claim success.
+            let path = dir.join("receipt.json");
+            let mut forged = read_json(&path).unwrap();
+            forged["passed"] = json!(true);
+            store(&path, &forged).unwrap();
+            assert_eq!(
+                next.result(&next.cfg.id, mid).unwrap_err().code,
+                "integrity_error"
+            );
+        }
         assert_eq!(next.capacity(&next.cfg.id)["free_slots"], 2);
         assert!(next.host.sessions.lock().unwrap().is_empty());
     };
     killed("waiting");
     guard(&s.hub.admission.ledger).memory.state = Pressure::Normal;
     s.hub.admission.wake.notify_all();
+    // Interrupt after the screenshot has written an intermediate manifest.
+    // Catching the start of "testing" alone usually misses this checkpoint.
     until(5, || {
-        s.hub.mission(&s.hub.cfg.id, mid).unwrap()["runs"][0]["phase"] == "testing"
+        let run = s.hub.receipt(&s.hub.cfg.id, sid).unwrap();
+        run["phase"] == "testing" && run["manifest_sha256"].is_string()
     });
     killed("testing");
     until(60, || {
