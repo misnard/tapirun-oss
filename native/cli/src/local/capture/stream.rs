@@ -119,12 +119,7 @@ fn stream(screen: &Screen, feed: &Feed, stop: &AtomicBool, work: &Path) -> Resul
             d.require()?;
             return ios_stream(work, feed, active);
         }
-        Screen::Android(d) => Some(OwnedChild(spawn(
-            d.command()?
-                .args(["exec-out", "screenrecord", "--output-format=h264"])
-                .args(["--size", "432x960", "--bit-rate", "1800000", "-"])
-                .stdout(Stdio::piped()),
-        )?)),
+        Screen::Android(d) => Some(OwnedChild(spawn(d.live_stream()?.stdout(Stdio::piped()))?)),
         #[cfg(test)]
         Screen::Pattern => None,
         #[cfg(test)]

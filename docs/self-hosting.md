@@ -111,6 +111,11 @@ valid for one hour at most. These commands control access:
 `setup --no-live` turns Live off from the start. Recording does not depend on
 Live.
 
+On Android, the emulator can use the host GPU or render in software with
+SwiftShader. Software rendering shares the CPU with the test, so Tapirun
+uses a smaller live stream on those machines. The recording in the report
+and the screenshots keep the device resolution.
+
 ## Share devices in a team
 
 One machine is the controller. It holds the queue and the results. Each worker is

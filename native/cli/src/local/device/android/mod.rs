@@ -73,6 +73,17 @@ fn allocate() -> Result<(UdpSocket, u16, u16)> {
         429,
     ))
 }
+// With SwiftShader the guest shares the CPU with the live encoder. Use a
+// one-third-scale preview on the 1080 x 2400 phone. The independent emulator
+// recording and screenshots still use the full device resolution.
+fn live_encoding(swiftshader: bool) -> (&'static str, &'static str) {
+    if swiftshader {
+        ("360x800", "1400000")
+    } else {
+        ("432x960", "1800000")
+    }
+}
+
 #[derive(Clone)]
 pub(in crate::local) struct Endpoint {
     sdk: Sdk,
@@ -81,6 +92,7 @@ pub(in crate::local) struct Endpoint {
     transport: String,
     name: String,
     serial: String,
+    swiftshader: bool,
     alive: Arc<AtomicBool>,
     children: Arc<Mutex<Vec<Child>>>,
 }
@@ -135,11 +147,19 @@ impl Endpoint {
         }
         Ok(())
     }
-    pub fn command(&self) -> Result<Command> {
+    fn command(&self) -> Result<Command> {
         self.require()?;
         let mut c = self.adb()?;
         c.args(["-t", &self.transport]);
         Ok(c)
+    }
+    pub fn live_stream(&self) -> Result<Command> {
+        let (size, bitrate) = live_encoding(self.swiftshader);
+        let mut command = self.command()?;
+        command
+            .args(["exec-out", "screenrecord", "--output-format=h264"])
+            .args(["--size", size, "--bit-rate", bitrate, "-"]);
+        Ok(command)
     }
     fn shell(&self, cmd: &[&str]) -> Result<String> {
         self.shell_with_timeout(cmd, 45)
@@ -304,6 +324,7 @@ impl Android {
             sdk,
             name,
             serial,
+            swiftshader: gpu == "swiftshader",
             port,
             server,
             transport: String::new(),
@@ -979,6 +1000,12 @@ impl Driver for Android {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn software_rendering_uses_a_smaller_live_stream() {
+        assert_eq!(live_encoding(true), ("360x800", "1400000"));
+        assert_eq!(live_encoding(false), ("432x960", "1800000"));
+    }
+
     #[test]
     fn sparse_partition_preserves_holes_and_the_last_partial_block() {
         use std::os::unix::fs::{FileExt, MetadataExt};
