@@ -55,9 +55,9 @@ dependencies = [
 
 [[package]]
 name = "kvm-ioctls"
-version = "0.24.0"
+version = "0.25.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "333f77a20344a448f3f70664918135fddeb804e938f28a99d685bd92926e0b19"
+checksum = "d7a59b7ac62625a405112180b56a99acb4498e1d18f5a7c0cd0916c79a076b0a"
 dependencies = [
  "bitflags 2.13.2",
  "kvm-bindings",
@@ -160,17 +160,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "tapirun-linux-check"
-version = "0.1.0"
-dependencies = [
- "anyhow",
- "kvm-ioctls",
- "libc",
- "serde_json",
- "vsock",
-]
-
-[[package]]
 name = "syn"
 version = "3.0.10"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -179,6 +168,17 @@ dependencies = [
  "proc-macro2",
  "quote",
  "unicode-ident",
+]
+
+[[package]]
+name = "tapirun-linux-check"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+ "kvm-ioctls",
+ "libc",
+ "serde_json",
+ "vsock",
 ]
 
 [[package]]
