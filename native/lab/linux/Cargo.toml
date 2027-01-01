@@ -11,5 +11,5 @@ libc = "0.2"
 serde_json = { version = "1", features = ["float_roundtrip"] }
 anyhow = "1"
 [target.'cfg(target_os = "linux")'.dependencies]
-kvm-ioctls = "0.24"
+kvm-ioctls = "0.25"
 vsock = "0.5"
